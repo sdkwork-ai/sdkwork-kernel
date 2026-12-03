@@ -128,9 +128,15 @@ fn try_build_app_with_rate_limit(
             .map_err(|message| anyhow::anyhow!(message))?,
     );
 
-    let health_routes = Router::new()
-        .route("/metrics", get(metrics::prometheus_metrics))
-        .with_state(operational_state);
+    // The hosted gateway mounts its own `/metrics` alongside the health
+    // routes; an embedded kernel router must leave both to the host.
+    let health_routes = if config.mount_infra_routes {
+        Router::new()
+            .route("/metrics", get(metrics::prometheus_metrics))
+            .with_state(operational_state)
+    } else {
+        Router::new()
+    };
 
     // Per-route timeout layers are applied inside `build_internal_runtime_routes`
     // so that SSE streaming routes receive a longer timeout than standard
@@ -142,19 +148,26 @@ fn try_build_app_with_rate_limit(
     );
 
     let standard_routes = Router::new().merge(health_routes).merge(internal_runtime);
-    let standard_routes = service_router(
-        standard_routes,
-        ServiceRouterConfig::default()
-            .skip_metrics()
-            .with_readiness_check(Arc::new(
-                health::RuntimeReadiness::new(
-                    persistence.clone(),
-                    config.clone(),
-                    runtime_state.runtime.clone(),
-                )
-                .map_err(anyhow::Error::msg)?,
-            )),
-    );
+    // A host that embeds this router under a gateway mounting the same
+    // infrastructure routes clears `mount_infra_routes`; registering `/healthz`
+    // twice makes axum panic while the gateway assembles its router.
+    let standard_routes = if config.mount_infra_routes {
+        service_router(
+            standard_routes,
+            ServiceRouterConfig::default()
+                .skip_metrics()
+                .with_readiness_check(Arc::new(
+                    health::RuntimeReadiness::new(
+                        persistence.clone(),
+                        config.clone(),
+                        runtime_state.runtime.clone(),
+                    )
+                    .map_err(anyhow::Error::msg)?,
+                )),
+        )
+    } else {
+        standard_routes
+    };
 
     Ok(Router::new()
         .merge(standard_routes)

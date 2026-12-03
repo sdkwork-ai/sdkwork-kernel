@@ -33,6 +33,12 @@ pub struct ServerConfig {
     pub max_body_size: usize,
     /// Health check endpoint path
     pub health_path: String,
+    /// Whether this router mounts `/healthz`, `/livez` and `/readyz` itself.
+    ///
+    /// A host that embeds the router under a gateway which already mounts those
+    /// infrastructure routes must clear this: axum panics when the same method
+    /// route is registered twice.
+    pub mount_infra_routes: bool,
     /// Canonical workspace database engine. The server accepts PostgreSQL only.
     pub runtime_database_engine: String,
     /// Retention window for transient sessions, messages, tasks, events, and permissions.
@@ -152,6 +158,7 @@ impl Default for ServerConfig {
             request_timeout_secs: 30,
             max_body_size: 1024 * 1024, // 1 MiB hard envelope; fields have stricter limits.
             health_path: "/healthz".to_string(),
+            mount_infra_routes: true,
             runtime_database_engine: "postgresql".to_string(),
             runtime_retention_days: 7,
             runtime_cleanup_batch_size: 500,
