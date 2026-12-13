@@ -10,7 +10,10 @@
     "domain": "intelligence",
     "capability": "agent-runtime",
     "surface": "internal-api",
-    "languages": ["rust", "javascript"],
+    "languages": [
+      "rust",
+      "javascript"
+    ],
     "generated": false,
     "manifests": [
       "agent.app.config.json",
@@ -83,6 +86,11 @@
       "file": "TEST_SPEC.md",
       "path": "../sdkwork-specs/TEST_SPEC.md",
       "purpose": "Regression and contract verification requirements."
+    },
+    {
+      "file": "CERTIFICATE_SPEC.md",
+      "path": "../sdkwork-specs/CERTIFICATE_SPEC.md",
+      "purpose": "Certificate inventory, wildcard coverage key, issuance, renewal, and TLS serving rules."
     }
   ],
   "contracts": {
