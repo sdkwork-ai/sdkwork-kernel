@@ -25,11 +25,12 @@ packages:
   - "../sdkwork-sdk-commons/sdkwork-sdk-common-typescript"
   - "../sdkwork-utils/packages/sdkwork-utils-typescript"
   - "../sdkwork-app-topology"
+  - "../sdkwork-appbase/packages/common/foundation/sdkwork-appbase-component-core"
 
 catalog:
   "@tailwindcss/vite": ^4.3.3
-  react: ^19.2.8
-  react-dom: ^19.2.8
+  react: ^19.3.1
+  react-dom: ^19.3.1
   react-hook-form: ^7.85.0
   react-i18next: ^17.0.11
   i18next: ^26.3.6
