@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.oem.catalog",
+  "default": "aidaxuesheng",
+  "oems": {
+    "aidaxuesheng": {
+      "label": "爱大学生",
+      "binding": "aidaxuesheng/oem.json"
+    },
+    "birdcoder": {
+      "label": "BirdCoder",
+      "binding": "birdcoder/oem.json"
+    }
+  }
+}
