@@ -80,3 +80,4 @@ tmp/
 temp/
 *.temp
 .next/
+*.pem
