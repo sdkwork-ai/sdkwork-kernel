@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:6cd0ae5da75e10f3801e49749870366ad4d72374841257f753b79f01db0f3625",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-agent-internal-sdk",
+  "sdkName": "sdkwork-agent-internal-sdk",
+  "title": "SDKWork Agent Internal API",
+  "sdkOwner": "sdkwork-kernel",
+  "apiAuthority": "sdkwork-agent-internal-api",
+  "apiPrefix": "/internal/v3/api",
+  "surface": "internal-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "ingress-token"
+  ],
+  "primaryClient": "SdkworkCustomClient",
+  "packageName": "@sdkwork/agent-internal-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/agent-internal-sdk",
+      "transportPackageName": "sdkwork-agent-internal-sdk-generated-typescript",
+      "workspace": "sdkwork-agent-internal-sdk-typescript",
+      "generatedOutput": "sdkwork-agent-internal-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-agent-internal-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/agent-internal-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "intelligence.runtime.diagnostics",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.diagnostics.get",
+          "callPath": "intelligence.runtime.diagnostics.get",
+          "action": "get",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/diagnostics",
+          "auth": "ingress-token",
+          "summary": "Load runtime diagnostics report"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.health",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.health.get",
+          "callPath": "intelligence.runtime.health.get",
+          "action": "get",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/health",
+          "auth": "ingress-token",
+          "summary": "Runtime liveness and readiness probe"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.manifest",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.manifest.get",
+          "callPath": "intelligence.runtime.manifest.get",
+          "action": "get",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/manifest",
+          "auth": "ingress-token",
+          "summary": "Load runtime capability manifest"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.models",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.models.list",
+          "callPath": "intelligence.runtime.models.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/models",
+          "auth": "ingress-token",
+          "summary": "List available models"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.permissions",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.permissions.decide",
+          "callPath": "intelligence.runtime.permissions.decide",
+          "action": "decide",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/permissions/{permissionRequestId}",
+          "auth": "ingress-token",
+          "summary": "Decide a permission request"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.runs",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.runs.retrieve",
+          "callPath": "intelligence.runtime.runs.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/runs/{runId}",
+          "auth": "ingress-token",
+          "summary": "Retrieve a runtime task run"
+        },
+        {
+          "operationId": "runtime.runs.pause",
+          "callPath": "intelligence.runtime.runs.pause",
+          "action": "pause",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/runs/{runId}/pause",
+          "auth": "ingress-token",
+          "summary": "Pause a runtime task run"
+        },
+        {
+          "operationId": "runtime.runs.resume",
+          "callPath": "intelligence.runtime.runs.resume",
+          "action": "resume",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/runs/{runId}/resume",
+          "auth": "ingress-token",
+          "summary": "Resume a paused runtime task run"
+        },
+        {
+          "operationId": "runtime.runs.cancel",
+          "callPath": "intelligence.runtime.runs.cancel",
+          "action": "cancel",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/runs/{runId}/cancel",
+          "auth": "ingress-token",
+          "summary": "Cancel a runtime task run"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.sessions",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.sessions.list",
+          "callPath": "intelligence.runtime.sessions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/sessions",
+          "auth": "ingress-token",
+          "summary": "List runtime sessions"
+        },
+        {
+          "operationId": "runtime.sessions.create",
+          "callPath": "intelligence.runtime.sessions.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/sessions",
+          "auth": "ingress-token",
+          "summary": "Create a runtime session"
+        },
+        {
+          "operationId": "runtime.sessions.retrieve",
+          "callPath": "intelligence.runtime.sessions.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}",
+          "auth": "ingress-token",
+          "summary": "Retrieve a runtime session"
+        },
+        {
+          "operationId": "runtime.sessions.delete",
+          "callPath": "intelligence.runtime.sessions.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}",
+          "auth": "ingress-token",
+          "summary": "Delete a runtime session"
+        },
+        {
+          "operationId": "runtime.sessions.close",
+          "callPath": "intelligence.runtime.sessions.close",
+          "action": "close",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/close",
+          "auth": "ingress-token",
+          "summary": "Close a runtime session"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.sessions.events",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.sessions.events.stream",
+          "callPath": "intelligence.runtime.sessions.events.stream",
+          "action": "stream",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/events/stream",
+          "auth": "ingress-token",
+          "summary": "Stream session events"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.sessions.messages",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.sessions.messages.list",
+          "callPath": "intelligence.runtime.sessions.messages.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/messages",
+          "auth": "ingress-token",
+          "summary": "List session messages"
+        },
+        {
+          "operationId": "runtime.sessions.messages.send",
+          "callPath": "intelligence.runtime.sessions.messages.send",
+          "action": "send",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/messages",
+          "auth": "ingress-token",
+          "summary": "Send a session message"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.sessions.model",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.sessions.model.invoke",
+          "callPath": "intelligence.runtime.sessions.model.invoke",
+          "action": "invoke",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/model/invoke",
+          "auth": "ingress-token",
+          "summary": "Invoke a model for a session"
+        },
+        {
+          "operationId": "runtime.sessions.model.stream",
+          "callPath": "intelligence.runtime.sessions.model.stream",
+          "action": "stream",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/model/stream",
+          "auth": "ingress-token",
+          "summary": "Stream a model response via SSE"
+        },
+        {
+          "operationId": "runtime.sessions.model.cancel",
+          "callPath": "intelligence.runtime.sessions.model.cancel",
+          "action": "cancel",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/model/cancel",
+          "auth": "ingress-token",
+          "summary": "Cancel an in-flight model invocation"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.sessions.tasks",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.sessions.tasks.list",
+          "callPath": "intelligence.runtime.sessions.tasks.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/tasks",
+          "auth": "ingress-token",
+          "summary": "List session tasks"
+        },
+        {
+          "operationId": "runtime.sessions.tasks.submit",
+          "callPath": "intelligence.runtime.sessions.tasks.submit",
+          "action": "submit",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/tasks",
+          "auth": "ingress-token",
+          "summary": "Submit a session task"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.sessions.tools",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.sessions.tools.list",
+          "callPath": "intelligence.runtime.sessions.tools.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/tools",
+          "auth": "ingress-token",
+          "summary": "List session tools"
+        },
+        {
+          "operationId": "runtime.sessions.tools.execute",
+          "callPath": "intelligence.runtime.sessions.tools.execute",
+          "action": "execute",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/sessions/{sessionId}/tools/{toolName}/execute",
+          "auth": "ingress-token",
+          "summary": "Execute a tool for a session"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.snapshot",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.snapshot.load",
+          "callPath": "intelligence.runtime.snapshot.load",
+          "action": "load",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/snapshot",
+          "auth": "ingress-token",
+          "summary": "Load runtime aggregate snapshot"
+        }
+      ]
+    },
+    {
+      "name": "intelligence.runtime.tasks",
+      "tag": "intelligence",
+      "operations": [
+        {
+          "operationId": "runtime.tasks.retrieve",
+          "callPath": "intelligence.runtime.tasks.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/internal/v3/api/intelligence/runtime/tasks/{taskId}",
+          "auth": "ingress-token",
+          "summary": "Retrieve a task"
+        },
+        {
+          "operationId": "runtime.tasks.cancel",
+          "callPath": "intelligence.runtime.tasks.cancel",
+          "action": "cancel",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/tasks/{taskId}/cancel",
+          "auth": "ingress-token",
+          "summary": "Cancel a task"
+        },
+        {
+          "operationId": "runtime.tasks.retry",
+          "callPath": "intelligence.runtime.tasks.retry",
+          "action": "retry",
+          "httpMethod": "POST",
+          "path": "/internal/v3/api/intelligence/runtime/tasks/{taskId}/retry",
+          "auth": "ingress-token",
+          "summary": "Retry a failed or cancelled task"
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/agent-internal-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-agent-internal-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node sdks/materialize-agent-internal-api-openapi.mjs",
+      "node sdks/sdkwork-agent-internal-sdk/bin/verify-sdk.mjs",
+      "node sdks/test/verify-agent-sdk-ownership-boundaries.test.mjs",
+      "node scripts/check-agent-sdk-workspace.mjs"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
